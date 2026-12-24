@@ -15,6 +15,8 @@ export default defineConfig([
   // .agents and .claude hold vendored agent skills (third-party scripts), not app code.
   globalIgnores([
     ".next/**",
+    ".open-next/**",
+    ".wrangler/**",
     "node_modules/**",
     "coverage/**",
     "next-env.d.ts",

@@ -23,3 +23,8 @@ next-env.d.ts
 # local env files — never commit real secrets
 .env
 .env*.local
+
+# cloudflare / opennext
+/.open-next
+/.wrangler
+.dev.vars
