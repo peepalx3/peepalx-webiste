@@ -9,7 +9,7 @@ export const metadata = createMetadata({
   title: "About",
   description: `Who ${site.name} is, how we work with clients, what we value, and where the company is heading.`,
   path: "/about",
-});
+}); // about
 
 const breadcrumbs = [
   { name: "Home", path: "/" },
