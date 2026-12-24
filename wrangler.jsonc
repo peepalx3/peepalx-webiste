@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "peepalx-website",
   "main": ".open-next/worker.js",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
@@ -14,15 +14,10 @@
   "kv_namespaces": [
     {
       "binding": "NEXT_INC_CACHE_KV",
-      // KV namespace "peepalx-website-next-cache". Replace with its real ID
-      // (Cloudflare dashboard > Storage & databases > KV, or `npx wrangler kv namespace list`).
-      "id": "REPLACE_WITH_KV_NAMESPACE_ID",
+      "id": "11df9ec5444c4a128bf4bfa000ec8832",
     },
   ],
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "peepalx-website",
-    },
-  ],
+  "observability": {
+    "enabled": true,
+  },
 }
