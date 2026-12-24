@@ -28,3 +28,6 @@ next-env.d.ts
 /.open-next
 /.wrangler
 .dev.vars
+
+# Claude Code git worktrees (local scratch copies, never commit)
+/.claude/worktrees/
