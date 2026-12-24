@@ -15,7 +15,7 @@ export interface ImageAsset {
   caption?: string;
 }
 
-/** A service the company offers. Rendered on the home page and /services. */
+/** A service the company offers. Rendered on the home page, /services and /services/<slug>. */
 export interface Service {
   slug: string;
   title: string;
@@ -25,6 +25,14 @@ export interface Service {
   summary: string;
   /** Longer description used on the services page. */
   description: string;
+  /** Keyword-led title for this service's own page (/services/<slug>); also its H1. */
+  pageTitle: string;
+  /** Meta description for this service's own page. Keep it at 155 characters or fewer. */
+  pageDescription: string;
+  /** One sentence on who this service is for, shown on its own page. */
+  audience: string;
+  /** Slugs of delivered projects that show this service. Empty when none yet. */
+  relatedProjects: string[];
   /** Concrete things we build within this service. */
   capabilities: string[];
   /** Short technology labels shown as badges. Keep to 4-5 per service. */

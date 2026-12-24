@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23: a page per service
+
+- New `/services/<slug>` pages (six), each with its own title, meta description,
+  Service structured data and links to related case studies. Added to the sitemap.
+- The footer, home page service list and each `/services` chapter now link to
+  these pages. `/services#<slug>` anchors still work on the overview.
+
 ## 2026-09-25: services page redesign
 
 - `/services` opens on a service map: the six services as a linked index

@@ -14,13 +14,19 @@
 - One `<h1>` per page. Alt text is required by the image type and checked by
   tests.
 
+- Each service has its own page at `/services/<slug>` with a keyword-led title
+  and description (`pageTitle`, `pageDescription` in `src/data/services.ts`),
+  a Service JSON-LD entry and links to related case studies. The overview at
+  `/services` stays, and links to each page. Adding a service to the data file
+  adds its page and sitemap entry.
+
 ## Indexing rules
 
-| Route                 | Indexed | In sitemap | Why                                                      |
-| --------------------- | ------- | ---------- | -------------------------------------------------------- |
-| Main pages, `/work/*` | yes     | yes        |                                                          |
-| `/blog`               | no      | no         | No posts yet                                             |
-| `/legal/*`            | no      | no         | Placeholder copy, until `site.legalCopyReviewed` is true |
+| Route                                | Indexed | In sitemap | Why                                                      |
+| ------------------------------------ | ------- | ---------- | -------------------------------------------------------- |
+| Main pages, `/services/*`, `/work/*` | yes     | yes        |                                                          |
+| `/blog`                              | no      | no         | No posts yet                                             |
+| `/legal/*`                           | no      | no         | Placeholder copy, until `site.legalCopyReviewed` is true |
 
 A noindex page is never listed in the sitemap, because that sends search engines
 contradictory instructions.

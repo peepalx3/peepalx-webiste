@@ -269,6 +269,32 @@ describe("services", () => {
     expect(getServiceBySlug("nope")).toBeUndefined();
   });
 
+  it("gives every service its own page title and meta description", () => {
+    for (const service of services) {
+      expect(service.pageTitle.length, `"${service.slug}" pageTitle`).toBeLessThanOrEqual(
+        50,
+      );
+      expect(
+        service.pageDescription.length,
+        `"${service.slug}" pageDescription`,
+      ).toBeLessThanOrEqual(155);
+      expect(service.audience.length).toBeGreaterThan(0);
+    }
+    expect(duplicatesIn(services.map((service) => service.pageTitle))).toEqual([]);
+    expect(duplicatesIn(services.map((service) => service.pageDescription))).toEqual([]);
+  });
+
+  it("only relates services to projects that exist", () => {
+    for (const service of services) {
+      for (const projectSlug of service.relatedProjects) {
+        expect(
+          getProjectBySlug(projectSlug),
+          `"${service.slug}" relates to unknown project "${projectSlug}"`,
+        ).toBeDefined();
+      }
+    }
+  });
+
   it("gives every service capabilities and technologies to display", () => {
     for (const service of services) {
       expect(service.capabilities.length).toBeGreaterThanOrEqual(4);
@@ -345,31 +371,31 @@ describe("company", () => {
 });
 
 describe("navigation", () => {
-  it("only links to service anchors that exist", () => {
+  it("only links to service pages that exist", () => {
     const serviceLinks = footerNav
       .flatMap((column) => column.links)
-      .filter((link) => link.href.startsWith("/services#"));
+      .filter((link) => link.href.startsWith("/services/"));
 
     for (const link of serviceLinks) {
-      const slug = link.href.split("#")[1];
+      const slug = link.href.split("/")[2];
       expect(
         getServiceBySlug(slug ?? ""),
-        `Unknown service anchor: ${link.href}`,
+        `Unknown service page: ${link.href}`,
       ).toBeDefined();
     }
   });
 
-  it("lists every service in the footer, with its title and anchor", () => {
+  it("lists every service in the footer, with its title and page", () => {
     // The footer is a client-bundle-safe copy of the services list (the Navbar
     // imports this module), so this test is what keeps the two in step.
     const serviceLinks = footerNav
       .flatMap((column) => column.links)
-      .filter((link) => link.href.startsWith("/services#"));
+      .filter((link) => link.href.startsWith("/services/"));
 
     expect(serviceLinks).toEqual(
       services.map((service) => ({
         label: service.title,
-        href: `/services#${service.slug}`,
+        href: `/services/${service.slug}`,
       })),
     );
   });

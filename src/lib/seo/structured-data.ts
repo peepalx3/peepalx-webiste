@@ -1,6 +1,6 @@
 import { activeSocialLinks, site, siteUrl } from "@/config/site";
 import { services } from "@/data/services";
-import type { FaqItem, Project } from "@/types";
+import type { FaqItem, Project, Service } from "@/types";
 
 /**
  * schema.org structured data builders.
@@ -42,16 +42,21 @@ export function websiteSchema(): JsonLd {
   };
 }
 
-/** One Service entry per offering, used on the services page. */
-export function servicesSchema(): JsonLd[] {
-  return services.map((service) => ({
+/** One Service entry for a single offering, linking to its own page. */
+export function serviceSchema(service: Service): JsonLd {
+  return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.title,
     description: service.summary,
-    url: `${siteUrl}/services#${service.slug}`,
+    url: `${siteUrl}/services/${service.slug}`,
     provider: { "@id": `${siteUrl}/#organization` },
-  }));
+  };
+}
+
+/** One Service entry per offering, used on the services overview page. */
+export function servicesSchema(): JsonLd[] {
+  return services.map(serviceSchema);
 }
 
 export function faqSchema(items: FaqItem[]): JsonLd {

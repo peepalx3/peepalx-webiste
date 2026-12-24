@@ -46,7 +46,7 @@ export function Services() {
               />
               <h3 className="text-h3 font-semibold text-ink transition-colors group-hover:text-accent">
                 <Link
-                  href={`/services#${service.slug}`}
+                  href={`/services/${service.slug}`}
                   className="after:absolute after:inset-0 after:content-['']"
                 >
                   {service.title}

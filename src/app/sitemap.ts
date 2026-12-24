@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { site, siteUrl } from "@/config/site";
 import { legalNav } from "@/data/navigation";
 import { projects } from "@/data/projects";
+import { services } from "@/data/services";
 
 /**
  * sitemap.xml, generated from the routes that actually exist.
@@ -29,6 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : []),
   ];
 
+  const serviceRoutes = services.map((service) => ({
+    url: `${siteUrl}/services/${service.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   const projectRoutes = projects.map((project) => ({
     url: `${siteUrl}/work/${project.slug}`,
     ...(project.updatedAt
@@ -44,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority,
     })),
+    ...serviceRoutes,
     ...projectRoutes,
   ];
 }

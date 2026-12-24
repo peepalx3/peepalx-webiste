@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { TechnologyBadge } from "@/components/ui/Badge";
 import { Frame } from "@/components/ui/Frame";
 import { Section } from "@/components/ui/Section";
+import { TextLink } from "@/components/ui/TextLink";
 import { services } from "@/data/services";
 import { ServiceDiagram } from "./ServiceDiagram";
 
@@ -169,6 +170,10 @@ export function ServiceChapters() {
                       <TechnologyBadge key={technology}>{technology}</TechnologyBadge>
                     ))}
                   </div>
+
+                  <TextLink href={`/services/${service.slug}`} className="mt-8">
+                    {service.title} in detail
+                  </TextLink>
                 </div>
               </li>
             );

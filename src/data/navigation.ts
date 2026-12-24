@@ -46,12 +46,12 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
   {
     title: "Services",
     links: [
-      { label: "Web development", href: "/services#web-development" },
-      { label: "Mobile development", href: "/services#mobile-development" },
-      { label: "AI systems", href: "/services#ai-systems" },
-      { label: "Automation & integrations", href: "/services#automation-integrations" },
-      { label: "Data & scripting", href: "/services#data-scripting" },
-      { label: "Zoho solutions", href: "/services#zoho-solutions" },
+      { label: "Web development", href: "/services/web-development" },
+      { label: "Mobile development", href: "/services/mobile-development" },
+      { label: "AI systems", href: "/services/ai-systems" },
+      { label: "Automation & integrations", href: "/services/automation-integrations" },
+      { label: "Data & scripting", href: "/services/data-scripting" },
+      { label: "Zoho solutions", href: "/services/zoho-solutions" },
     ],
   },
   {
