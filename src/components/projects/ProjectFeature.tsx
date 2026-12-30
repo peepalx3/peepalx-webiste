@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { SkeletonImage } from "@/components/projects/SkeletonImage";
 import { Frame } from "@/components/ui/Frame";
 import { cn } from "@/lib/utils/cn";
 import type { Project } from "@/types";
@@ -16,6 +17,11 @@ interface ProjectFeatureProps {
    * cover that starts below the fold, or it would load visibly clipped.
    */
   settle?: boolean;
+  /**
+   * Load a larger, less compressed cover, with a skeleton while it arrives.
+   * For the Work page, where small text in the screenshots should stay crisp.
+   */
+  sharp?: boolean;
 }
 
 /**
@@ -30,8 +36,14 @@ export function ProjectFeature({
   reverse = false,
   priority = false,
   settle = false,
+  sharp = false,
 }: ProjectFeatureProps) {
   const hasSize = Boolean(project.imageWidth && project.imageHeight);
+  const Cover = sharp ? SkeletonImage : Image;
+  const quality = sharp ? 90 : undefined;
+  const sizes = sharp
+    ? "(min-width: 1200px) 960px, 100vw"
+    : "(min-width: 1200px) 660px, (min-width: 1024px) 58vw, 100vw";
 
   return (
     <article className="group relative grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14">
@@ -41,22 +53,24 @@ export function ProjectFeature({
         <div data-settle={settle ? "" : undefined}>
           <Frame bezel innerClassName="bg-elevated">
             {hasSize ? (
-              <Image
+              <Cover
                 src={project.image}
                 alt={project.imageAlt}
                 width={project.imageWidth}
                 height={project.imageHeight}
-                sizes="(min-width: 1200px) 660px, (min-width: 1024px) 58vw, 100vw"
+                sizes={sizes}
+                quality={quality}
                 priority={priority}
                 className="h-auto w-full transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.015] group-has-[a:focus-visible]:scale-[1.015] motion-reduce:transform-none"
               />
             ) : (
               <div className="relative aspect-16/10">
-                <Image
+                <Cover
                   src={project.image}
                   alt={project.imageAlt}
                   fill
-                  sizes="(min-width: 1200px) 660px, (min-width: 1024px) 58vw, 100vw"
+                  sizes={sizes}
+                  quality={quality}
                   priority={priority}
                   className="object-cover object-top transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.015] group-has-[a:focus-visible]:scale-[1.015] motion-reduce:transform-none"
                 />

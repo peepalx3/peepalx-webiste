@@ -18,6 +18,12 @@ import type { Project } from "@/types";
 const codebeamerImages = "/projects/codebeamer-docs-ai-dataset";
 const realEstateImages = "/projects/real-estate-lead-management-crm";
 const travelImages = "/projects/zoho-travel-booking-crm";
+const paintImages = "/projects/paint-erp-warehouse-management-system";
+const commissionImages = "/projects/zoho-commission-management-system";
+const restaurantImages = "/projects/restaurant-inventory-pos-system";
+const operationsImages = "/projects/zoho-creator-operations-compliance-platform";
+const leadImages = "/projects/leadpilot-ai-lead-generation";
+const pulseImages = "/projects/clientpulse-automated-client-updates";
 const millImages = "/projects/zoho-spinning-mill-order-to-dispatch";
 const pmsImages = "/projects/zoho-portfolio-accounting-system";
 
@@ -441,24 +447,23 @@ export const projects: Project[] = [
     description:
       "We built a travel company's booking system on Zoho CRM, from first inquiry to quotation, payment and final itinerary, with customer emails automated.",
     technologies: ["Zoho CRM", "Zoho Writer", "Zoho Books", "Zoho Analytics"],
-    // No screenshots yet, so the cover is our own diagram of the customer
-    // journey. Add screens to the stages below when they arrive.
-    image: `${travelImages}/cover.svg`,
+    image: `${travelImages}/deals-pipeline.png`,
     imageAlt:
-      "Diagram of a travel route with stops for inquiry, lead, deal, quotation, confirmation, payment and final itinerary",
-    imageWidth: 1600,
-    imageHeight: 840,
-    // Share cards need a raster image, so the same diagram is also a PNG.
+      "Deals board with columns for new inquiry, quotation sent, awaiting acceptance, confirmed, and paid with itinerary sent, each holding package cards tagged by service",
+    imageWidth: 3200,
+    imageHeight: 1800,
+    imageCaption: `Illustration of the deal pipeline, from new inquiry to itinerary sent. ${SAMPLE_DATA}`,
+    // The cover shows figures, so social cards use an image without them.
     socialImage: {
-      src: `${travelImages}/cover.png`,
-      alt: "Diagram of a travel route with stops for inquiry, lead, deal, quotation, confirmation, payment and final itinerary",
-      width: 1200,
-      height: 630,
+      src: `${travelImages}/customer-journey.png`,
+      alt: "Customer journey in six steps, inquiry, lead, deal, quotation, confirm and pay, and support and repeat, with reporting across every stage",
+      width: 3200,
+      height: 1800,
     },
     year: "2025",
     client: "Travel and tourism booking business",
     role: "Zoho implementation",
-    updatedAt: "2026-09-15",
+    updatedAt: "2026-12-30",
     caseStudy: {
       context:
         "The business handled inquiries from several channels, and prepared quotations and followed up with customers by hand.",
@@ -505,6 +510,16 @@ export const projects: Project[] = [
                 "A welcome email goes out automatically when a customer signs up.",
             },
           ],
+          images: [
+            {
+              src: `${travelImages}/customer-journey.png`,
+              alt: "Customer journey in six steps, inquiry, lead, deal, quotation, confirm and pay, and support and repeat, with reporting across every stage",
+              width: 3200,
+              height: 1800,
+              caption:
+                "Illustration of the whole journey: which Zoho app does what at each stage.",
+            },
+          ],
         },
         {
           title: "Deals and agents",
@@ -520,6 +535,15 @@ export const projects: Project[] = [
               title: "Customer history",
               description:
                 "Customer and account records keep a full history of each traveller's past inquiries, bookings and preferences.",
+            },
+          ],
+          images: [
+            {
+              src: `${travelImages}/deals-pipeline.png`,
+              alt: "Deals board with columns for new inquiry, quotation sent, awaiting acceptance, confirmed, and paid with itinerary sent, each holding package cards tagged by service",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the deal pipeline, with the services each customer needs. ${SAMPLE_DATA}`,
             },
           ],
         },
@@ -548,6 +572,15 @@ export const projects: Project[] = [
               title: "Quotation email",
               description:
                 "The quotation is emailed to the customer automatically with the PDF attached.",
+            },
+          ],
+          images: [
+            {
+              src: `${travelImages}/deal-quotation.png`,
+              alt: "Deal page for a family package with a stage bar, deal information, hotel, flight, itinerary and sightseeing status, a timeline, and an itemised quotation awaiting agent review",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of a deal with its quotation ready for the agent to review. ${SAMPLE_DATA}`,
             },
           ],
         },
@@ -622,6 +655,15 @@ export const projects: Project[] = [
                 "Zoho Analytics adds cross-module reporting that gives management a real-time view of overall business performance.",
             },
           ],
+          images: [
+            {
+              src: `${travelImages}/sales-dashboard.png`,
+              alt: "Sales dashboard with new leads, open deals, conversion and revenue totals, and charts of lead sources, deal conversion, agent workload and revenue by package type",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the sales dashboard: lead sources, conversion, agent workload and revenue by package. ${SAMPLE_DATA}`,
+            },
+          ],
         },
       ],
 
@@ -684,6 +726,1365 @@ export const projects: Project[] = [
         "No manual follow-up gaps: every customer message from signup to final itinerary is automated",
         "Real-time visibility for management into leads, sales and agent workload",
         "A system that scales as the business adds agents, packages and service types",
+      ],
+    },
+  },
+  {
+    slug: "paint-erp-warehouse-management-system",
+    title: "Paint ERP and Warehouse System on Zoho Creator",
+    category: "Distribution / Zoho",
+    description:
+      "We built a paint distributor's ERP and warehouse system on Zoho, linking quotations, purchasing, stock, tinting, picking, invoicing and delivery.",
+    technologies: ["Zoho Creator", "Zoho Books", "Deluge"],
+    image: `${paintImages}/marginal-analysis.png`,
+    imageAlt:
+      "Margin analysis dashboard with revenue, margin, product and vendor totals, a bar chart of gross margin by product, and a doughnut chart of revenue by product",
+    imageWidth: 3200,
+    imageHeight: 1800,
+    imageCaption: `Illustration of the margin analysis by product, with revenue, cost and profit totals. ${SAMPLE_DATA}`,
+    // The cover shows figures, so social cards use a screen without them.
+    socialImage: {
+      src: `${paintImages}/delivery-order-form.png`,
+      alt: "Delivery order form with delivery address, customer, dispatch and invoice reference fields, above a line-item table for SKU, product, batch or lot number and quantity",
+      width: 3200,
+      height: 1800,
+    },
+    year: "2026",
+    client: "Paint and coatings distributor, Bahrain",
+    role: "ERP design and Zoho development",
+    updatedAt: "2026-12-30",
+    caseStudy: {
+      context:
+        "The distributor sells to institutional and project buyers through quotations, and to retail dealers from a standing price list. It also tints paint in-house, so a small manufacturing process runs inside the distribution business.",
+      problem:
+        "Sales and warehouse work ran on manual, spreadsheet-driven processes, and the same details were keyed in again on each document in the sales cycle.",
+      goal: "One system that carries an order from first lead to delivery, with purchasing, stock, tinting and reporting connected to it.",
+      solution:
+        "We designed and built a custom ERP and warehouse management system on Zoho Creator, integrated with Zoho Books for quotations, invoicing and accounting. Each document fills in the next, from quotation to delivery order; stock is tracked by batch and shelf location; and the in-house tinting process creates its own products in the same system.",
+
+      stages: [
+        {
+          title: "Products and colours",
+          summary:
+            "Every paint, colour and pack size has a structured code, including the colours the distributor mixes itself.",
+          capabilities: [
+            {
+              title: "Structured product codes",
+              description:
+                "14-character SKUs are generated automatically from the product line, colour code and pack size, for packs in litres and kilograms.",
+            },
+            {
+              title: "Colour and colorant records",
+              description:
+                "Master lists hold the colours the business sells and the colorants used to make them.",
+            },
+            {
+              title: "In-house tinting",
+              description:
+                "A mixing workflow combines a base paint with a pigment recipe and creates the tinted product as a new SKU.",
+            },
+            {
+              title: "Customer and vendor records",
+              description:
+                "Shared customer and vendor masters are used across sales, purchasing and returns.",
+            },
+          ],
+        },
+        {
+          title: "Purchasing and receiving",
+          summary:
+            "Stock is followed from the vendor purchase order to its exact place in the warehouse.",
+          flow: ["Vendor PO", "Goods receipt note", "Receiving", "Putaway"],
+          capabilities: [
+            {
+              title: "Purchase order to receipt",
+              description:
+                "Goods are received against the vendor's purchase order through a goods receipt note.",
+            },
+            {
+              title: "Batch and lot tracking",
+              description:
+                "Stock is tracked at batch and lot level, not only by product.",
+            },
+            {
+              title: "Warehouse locations",
+              description:
+                "Every item has a bin, zone, rack and shelf location, with support for barcode scanning.",
+            },
+          ],
+        },
+        {
+          title: "Sales and quotations",
+          summary:
+            "Leads become deals, quotations and sales orders, with each step filling in the next.",
+          flow: ["Lead", "Deal", "Quotation", "Client PO", "Sales order"],
+          capabilities: [
+            {
+              title: "Sales pipeline",
+              description:
+                "Leads and deals are worked through to a quotation inside the same system.",
+            },
+            {
+              title: "Quotations in Zoho Books",
+              description:
+                "Quotations are synced with Zoho Books and its approvals, so sales and accounts see the same document.",
+            },
+            {
+              title: "Approvals",
+              description:
+                "Multi-step approval flows cover financial and operational sign-off.",
+            },
+            {
+              title: "Project tracking",
+              description:
+                "Sales orders, invoices and costs are tied to individual client projects.",
+            },
+          ],
+        },
+        {
+          title: "Picking and delivery",
+          summary:
+            "The system chooses which batches to pick, then carries the order through invoicing and dispatch.",
+          flow: ["Picking", "Invoice", "Dispatch", "Delivery order"],
+          capabilities: [
+            {
+              title: "FIFO and FEFO picking",
+              description:
+                "Batches are selected automatically by manufacturing date (first in, first out) or by expiry date (first expired, first out).",
+            },
+            {
+              title: "Picks split across batches",
+              description:
+                "When one batch cannot cover an order, the pick is split across several batches automatically.",
+            },
+            {
+              title: "Invoice to delivery order",
+              description:
+                "Picking, invoice, dispatch and delivery order follow on from each other, with details carried forward rather than typed again.",
+            },
+          ],
+          images: [
+            {
+              src: `${paintImages}/delivery-order-form.png`,
+              alt: "Delivery order form with delivery address, customer, dispatch and invoice reference fields, above a line-item table for SKU, product, batch or lot number and quantity",
+              width: 3200,
+              height: 1800,
+              caption:
+                "Illustration of a new delivery order, with its dispatch and invoice references and a batch or lot number for each line.",
+            },
+          ],
+        },
+        {
+          title: "Returns and stock control",
+          summary:
+            "Returned goods and stock differences are recorded in the same system as sales and purchasing.",
+          capabilities: [
+            {
+              title: "Returns",
+              description:
+                "Customer returns, damage returns and warranty returns each have their own workflow.",
+            },
+            {
+              title: "Stock reconciliation",
+              description:
+                "A monthly dashboard compares physical and system quantities by category, showing surplus, shortage and matched items.",
+            },
+          ],
+          images: [
+            {
+              src: `${paintImages}/stock-reconciliation-report.png`,
+              alt: "Monthly stock reconciliation dashboard with adjustment, variance and batch expiry totals, and a bar chart of surplus, shortage and matched items by product category",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the monthly stock reconciliation: surplus, shortage and matched items by category. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Dashboards and reports",
+          summary:
+            "Cash flow, margins, sales and ageing stock are reported from the records the teams already keep.",
+          capabilities: [
+            {
+              title: "Cash flow and margins",
+              description:
+                "A real-time cash flow report and margin analysis by product and by customer.",
+            },
+            {
+              title: "Stock ageing",
+              description:
+                "Unsold stock is grouped by age, with the value tied up in each age band.",
+            },
+            {
+              title: "Consolidated sales",
+              description: "A consolidated sales report runs on a 15-day cycle.",
+            },
+            {
+              title: "Scheduled jobs",
+              description:
+                "Daily stock ageing, monthly reports and supplier reports run in the background on a schedule.",
+            },
+          ],
+          images: [
+            {
+              src: `${paintImages}/marginal-analysis.png`,
+              alt: "Margin analysis dashboard with revenue, margin, product and vendor totals, a bar chart of gross margin by product, and a doughnut chart of revenue by product",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the margin analysis by product, with a second tab for customers. ${SAMPLE_DATA}`,
+            },
+            {
+              src: `${paintImages}/stock-aging-report.png`,
+              alt: "Stock ageing report with panels for aged inventory, capital locked, age ranges and purchase orders, above charts of ageing distribution and value",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the stock ageing report, which groups unsold stock into 90, 120 and 180-day bands. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+      ],
+
+      stack: [
+        {
+          name: "Zoho Creator",
+          purpose:
+            "The ERP and warehouse application: forms, workflows, approvals, dashboards and scheduled jobs.",
+        },
+        {
+          name: "Zoho Books",
+          purpose: "Quotations, invoicing and accounting, kept in sync with the ERP.",
+        },
+        {
+          name: "Deluge",
+          purpose:
+            "Scripting behind the picking logic, product codes and document automation.",
+        },
+      ],
+
+      challenges: [
+        "Choosing the right batch for every pick by manufacturing or expiry date",
+        "Splitting a pick when no single batch can cover the order",
+        "Giving every product, including paint tinted in-house, a consistent code",
+        "Carrying the same data through every document in the sales chain without re-keying it",
+      ],
+
+      results: [
+        "A manual, spreadsheet-driven sales and warehouse process now runs as one connected digital workflow",
+        "One click moves an order forward at each stage, replacing re-keying across more than 8 documents",
+        "63 forms and 67 reports and dashboards in a single system",
+        "116 form workflows, 36 button-driven automations, 11 approval flows and 7 scheduled jobs",
+        "Full technical documentation covering every form, workflow and button",
+      ],
+    },
+  },
+  {
+    slug: "zoho-commission-management-system",
+    title: "Zoho Commission Management and Automation System",
+    category: "Finance / Zoho",
+    description:
+      "We automated sales and presales commissions with Zoho Creator and Zoho Books, using invoices, payment dates, project costs, profit and KPIs.",
+    technologies: ["Zoho Creator", "Zoho Books", "Deluge"],
+    image: `${commissionImages}/dashboard.png`,
+    imageAlt:
+      "Commission dashboard with total, paid, eligible and awaiting payment amounts, a table of each person's commission and status, and a chart of commission by quarter",
+    imageWidth: 3200,
+    imageHeight: 1800,
+    imageCaption: `Illustration of the commission dashboard, with totals and each person's status. ${SAMPLE_DATA}`,
+    // A share card cannot carry the caption, so it uses the screen that says
+    // on its face that its values are samples.
+    socialImage: {
+      src: `${commissionImages}/presales-split.png`,
+      alt: "Presales commission form splitting one invoice between three presales engineers, with each engineer's share and commission",
+      width: 3200,
+      height: 1800,
+    },
+    year: "2026",
+    role: "Zoho development and integration",
+    updatedAt: "2026-12-30",
+    caseStudy: {
+      context:
+        "Sales and presales commissions depend on sales orders, invoices, payment dates, project costs, profitability and KPI performance, with the financial records held in Zoho Books.",
+      problem:
+        "Bringing that data together and working out commissions by hand takes repeated manual calculation, and makes it hard for employees to see how a figure was reached.",
+      goal: "One system that calculates sales and presales commissions from the financial records, tracks their payment, and shows each person how their amount was worked out.",
+      solution:
+        "We built an end-to-end commission management system in Zoho Creator, connected to Zoho Books. It brings in sales orders, invoices, payments and costs, applies the commission rules and KPI adjustments, and gives the sales and presales teams their own dashboards and statements.",
+
+      stages: [
+        {
+          title: "Data from Zoho Books",
+          summary:
+            "The records a commission depends on flow from Zoho Books into Zoho Creator automatically.",
+          capabilities: [
+            {
+              title: "Connected records",
+              description:
+                "Sales orders, invoices, timesheets, banking and other relevant modules are connected to Zoho Creator.",
+            },
+            {
+              title: "Payment information",
+              description:
+                "Payments and payment dates are retrieved from Zoho Books to decide when a commission becomes eligible.",
+            },
+            {
+              title: "Automatic synchronisation",
+              description:
+                "Financial and operational data is synchronised between the two systems, which reduces manual calculation.",
+            },
+          ],
+        },
+        {
+          title: "Commission calculation",
+          summary:
+            "Sales and presales commissions are worked out in separate modules, each with its own rules.",
+          capabilities: [
+            {
+              title: "Profitability and cost",
+              description:
+                "Invoice amounts and cost data are combined to work out project profitability, which feeds into the commission amount.",
+            },
+            {
+              title: "Sales commission",
+              description:
+                "Calculated from sales orders, invoices, payment status, payment dates and the commission rules that apply.",
+            },
+            {
+              title: "Presales commission",
+              description:
+                "A separate module lets several presales employees receive commission against the same invoice.",
+            },
+            {
+              title: "KPI adjustments",
+              description:
+                "A KPI module adjusts commission amounts using performance metrics and defined business rules.",
+            },
+          ],
+          images: [
+            {
+              src: `${commissionImages}/sales-calculation.png`,
+              alt: "Sales commission form for one salesperson and quarter, listing each invoice with its amount, project cost, profit, payment date, rate and commission",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of a sales commission calculation: an unpaid invoice stays on hold. ${SAMPLE_DATA}`,
+            },
+            {
+              src: `${commissionImages}/presales-split.png`,
+              alt: "Presales commission form splitting one invoice between three presales engineers, with each engineer's share and commission",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of one invoice shared between three presales engineers. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Tracking and statements",
+          summary:
+            "Each team can see what was earned, how it was calculated and whether it has been paid.",
+          capabilities: [
+            {
+              title: "Commission status",
+              description:
+                "A dedicated module tracks the eligibility and payment status of each commission.",
+            },
+            {
+              title: "Dashboards",
+              description:
+                "Dashboards show total commissions, individual status, calculation summaries and detailed breakdowns for sales and presales employees.",
+            },
+            {
+              title: "Commission statements",
+              description:
+                "Separate sales and presales templates set out the calculation, its individual components and the payment status.",
+            },
+          ],
+          images: [
+            {
+              src: `${commissionImages}/dashboard.png`,
+              alt: "Commission dashboard with total, paid, eligible and awaiting payment amounts, a table of each person's commission and status, and a chart of commission by quarter",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the dashboard: what is paid, eligible or awaiting payment. ${SAMPLE_DATA}`,
+            },
+            {
+              src: `${commissionImages}/statement.png`,
+              alt: "Commission statement listing invoices, profit, rate and commission, with the KPI adjustment, amount payable and the steps used to reach it",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of a sales statement, showing how the amount was reached. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+      ],
+
+      stack: [
+        {
+          name: "Zoho Creator",
+          purpose:
+            "The commission application: sales, presales, KPI and status modules, dashboards and statements.",
+        },
+        {
+          name: "Zoho Books",
+          purpose:
+            "The source of sales orders, invoices, payments, timesheets and cost data.",
+        },
+        {
+          name: "Deluge",
+          purpose:
+            "Scripting for the commission rules, workflow automation and Zoho API integration.",
+        },
+      ],
+
+      challenges: [
+        "Bringing sales orders, invoices, payments, timesheets and costs together for one calculation",
+        "Supporting several presales employees on the same invoice",
+        "Applying KPI performance and project profitability to each commission",
+        "Making a complex calculation clear to the person being paid",
+      ],
+
+      results: [
+        "Sales and presales commission calculations are automated in one central system",
+        "Several presales employees can receive commission on the same invoice",
+        "Commission payments are tracked using payment data from Zoho Books",
+        "Sales and presales teams can see a full breakdown of how each commission was calculated",
+      ],
+    },
+  },
+  {
+    slug: "restaurant-inventory-pos-system",
+    title: "Restaurant Inventory and POS System with Zoho Inventory",
+    category: "Restaurants / Zoho",
+    description:
+      "We built a restaurant group's inventory and POS system, linking its central kitchen and outlets from Zoho purchasing and recipes to transfers and sales.",
+    technologies: ["React", "TypeScript", "Node.js", "MongoDB", "Zoho Inventory"],
+    image: `${restaurantImages}/dashboard-screen.png`,
+    imageAlt:
+      "Sales dashboard with total sales, order count, average order value and cancelled orders, a stacked bar chart of daily sales by outlet, order types, top selling items and latest orders",
+    imageWidth: 3200,
+    imageHeight: 1800,
+    imageCaption: `Illustration of the sales dashboard across outlets. ${SAMPLE_DATA}`,
+    // A share card cannot carry the caption; this screen says on its face that
+    // its data is a sample, and shows no sales totals.
+    socialImage: {
+      src: `${restaurantImages}/pos-order-screen.png`,
+      alt: "Point of sale screen with a menu grid on the left and a dine-in order on the right, showing quantities, total and payment method",
+      width: 3200,
+      height: 1800,
+    },
+    year: "2026",
+    client: "Restaurant group, Kuwait",
+    role: "Web application development and Zoho integration",
+    updatedAt: "2026-12-30",
+    caseStudy: {
+      context:
+        "The group runs one central kitchen and several outlets in Kuwait. The kitchen buys ingredients, cooks them into finished goods and ships stock to the outlets, which sell to customers.",
+      problem:
+        "Each location holds its own stock, and the same ingredient passes through purchasing, production, transfer and sale. Zoho Inventory holds the purchasing and the item catalogue, but the kitchen and outlets also need recipes, production, approvals and a sales screen.",
+      goal: "One system that follows stock from the supplier bill to the customer's order, at every location, and stays connected to Zoho Inventory.",
+      solution:
+        "We built a web application with separate stock for the central kitchen and each outlet. It brings items, supplier bills and stock adjustments in from Zoho Inventory, handles recipes, production, transfers and POS sales, and sends transfers and sales invoices back to Zoho.",
+
+      stages: [
+        {
+          title: "Recipes and costing",
+          summary: "Every dish has a recipe that sets what it uses and what it costs.",
+          capabilities: [
+            {
+              title: "Recipe master",
+              description:
+                "Each recipe holds its ingredient lines with quantity, unit and unit cost, and adds up to a total recipe cost.",
+            },
+            {
+              title: "Sub-recipes",
+              description:
+                "A recipe can include another recipe, such as a marinade or a sauce, as one of its lines.",
+            },
+          ],
+          images: [
+            {
+              src: `${restaurantImages}/recipe-master-screen.png`,
+              alt: "Recipe editor for a warm bowl, listing raw materials and sub-recipes with quantity, unit cost and line cost, beside the recipe cost per portion",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of a recipe built from raw materials and sub-recipes, with its cost per portion. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Purchasing from Zoho",
+          summary:
+            "Supplier bills are raised in Zoho Inventory and brought into the system by location.",
+          capabilities: [
+            {
+              title: "Bill sync",
+              description:
+                "Supplier bills sync from Zoho as purchase orders, with their vendor, location, lines and total.",
+            },
+            {
+              title: "Unit conversion",
+              description:
+                "Zoho quantities and prices are converted into the unit each location uses, such as kilograms to grams.",
+            },
+            {
+              title: "Stock adjustments",
+              description:
+                "Wastage and count corrections made in Zoho are synced and applied to the matching item and location.",
+            },
+          ],
+          images: [
+            {
+              src: `${restaurantImages}/purchase-orders-screen.png`,
+              alt: "Purchase orders list of supplier bills synced from Zoho, with supplier, location, date, total, sync status and stock status",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of supplier bills synced from Zoho, with their stock status. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Central kitchen production",
+          summary: "The kitchen turns raw materials into finished goods from a recipe.",
+          capabilities: [
+            {
+              title: "Production from a recipe",
+              description:
+                "The user picks a product, a recipe and a quantity, and the system works out the raw materials needed.",
+            },
+            {
+              title: "Stock check",
+              description:
+                "If a material is short, production is refused, with the available and required amounts shown.",
+            },
+          ],
+          images: [
+            {
+              src: `${restaurantImages}/make-finished-good-screen.png`,
+              alt: "Production form for a chicken marinade, listing the raw materials required and available, with a warning that there is not enough garlic",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of a production run stopped because one ingredient is short. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Transfers to outlets",
+          summary:
+            "Stock moves from the central kitchen to an outlet only when the outlet accepts it.",
+          flow: ["Request", "Kitchen approval", "Outlet acceptance", "Stock moves"],
+          capabilities: [
+            {
+              title: "Sent by the kitchen",
+              description:
+                "The central kitchen creates a transfer, and the outlet accepts or rejects it.",
+            },
+            {
+              title: "Requested by an outlet",
+              description:
+                "An outlet requests raw materials or finished goods, the kitchen approves, and the outlet gives final acceptance.",
+            },
+            {
+              title: "Editable quantities",
+              description:
+                "Whoever approves a transfer can change the quantities, and the order is saved with the accepted amounts.",
+            },
+            {
+              title: "Notifications",
+              description:
+                "In-app alerts tell each side when a transfer is requested, accepted or rejected.",
+            },
+          ],
+          images: [
+            {
+              src: `${restaurantImages}/transfer-approval-screen.png`,
+              alt: "Transfer orders list beside one pending transfer, where the outlet can edit the quantity of each item before accepting or rejecting",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of a pending transfer, with one quantity lowered before it is accepted. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Outlet sales",
+          summary: "Each outlet sells from its own stock through a POS screen.",
+          capabilities: [
+            {
+              title: "Order types",
+              description: "Orders can be dine-in, takeaway, delivery or drive-thru.",
+            },
+            {
+              title: "Stock deducted per order",
+              description:
+                "A stocked item reduces its own count, while a made-to-order dish reduces the ingredients in its recipe and sub-recipes.",
+            },
+            {
+              title: "Invoices in Zoho",
+              description:
+                "Sales orders can be pushed to Zoho one by one or in bulk, where each becomes an invoice.",
+            },
+          ],
+          images: [
+            {
+              src: `${restaurantImages}/pos-order-screen.png`,
+              alt: "Point of sale screen with a menu grid on the left and a dine-in order on the right, showing quantities, total and payment method",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of a dine-in order mixing recipe dishes and stocked items. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Sales dashboard",
+          summary: "Orders from the outlets come together in one sales view.",
+          capabilities: [
+            {
+              title: "Sales by outlet",
+              description:
+                "The dashboard is built from the sales orders placed at each outlet.",
+            },
+            {
+              title: "Excel import and export",
+              description:
+                "Raw material and finished goods lists can be imported from and exported to Excel for each location.",
+            },
+          ],
+          images: [
+            {
+              src: `${restaurantImages}/dashboard-screen.png`,
+              alt: "Sales dashboard with total sales, order count, average order value and cancelled orders, a stacked bar chart of daily sales by outlet, order types, top selling items and latest orders",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the sales dashboard, with totals by outlet, order type and item. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+      ],
+
+      stack: [
+        {
+          name: "React and TypeScript",
+          purpose: "The web application used by the central kitchen and the outlets.",
+        },
+        {
+          name: "Node.js and Express",
+          purpose: "The API behind recipes, production, transfers and sales.",
+        },
+        {
+          name: "MongoDB",
+          purpose:
+            "Shared records in one database, with a separate stock database for each location.",
+        },
+        {
+          name: "Zoho Inventory",
+          purpose:
+            "The item catalogue, supplier bills, stock adjustments, transfers and sales invoices.",
+        },
+      ],
+
+      challenges: [
+        "Keeping separate stock for every location while sharing one item catalogue",
+        "Working out the ingredients of a dish when its recipe contains other recipes",
+        "Matching units when Zoho and a location measure the same item differently",
+        "Moving stock only after the receiving outlet has agreed the quantities",
+      ],
+
+      results: [
+        "Purchasing, production, transfers and outlet sales are connected in one system",
+        "Selling a made-to-order dish deducts its ingredients, including those in sub-recipes",
+        "Transfers move stock only after the outlet accepts them",
+        "Supplier bills come in from Zoho, and transfers and sales invoices go back to it",
+      ],
+    },
+  },
+  {
+    slug: "zoho-creator-operations-compliance-platform",
+    title: "Operations and Compliance Platform on Zoho Creator",
+    category: "Professional services / Zoho",
+    description:
+      "We built a services firm's operations platform on Zoho Creator, tracking each client's recurring work, reviews, compliance deadlines and pending documents.",
+    technologies: ["Zoho Creator", "Zoho Books", "Zoho Desk"],
+    image: `${operationsImages}/compliance-dashboard-screen.png`,
+    imageAlt:
+      "Finance compliance dashboard with activity totals, activities by status, employee workload against weekly capacity, and a list of overdue and waiting work",
+    imageWidth: 3200,
+    imageHeight: 1800,
+    imageCaption: `Illustration of the compliance dashboard, with work by status and employee workload. ${SAMPLE_DATA}`,
+    // The cover shows figures, so social cards use a screen without totals.
+    socialImage: {
+      src: `${operationsImages}/compliance-calendar-screen.png`,
+      alt: "Monthly compliance calendar marking client cutoffs, internal targets and statutory deadlines, beside the three dates for one GST return",
+      width: 3200,
+      height: 1800,
+    },
+    year: "2026",
+    client: "Finance, HR, IT and advisory services firm, India",
+    role: "Zoho Creator design and development",
+    updatedAt: "2026-12-30",
+    caseStudy: {
+      context:
+        "The firm provides finance, HR, IT and advisory services. It runs accounting, GST, TDS, payroll and company-secretarial work for many clients at the same time.",
+      problem:
+        "The work was tracked in spreadsheets and chat messages, so it was hard to see who owned a task, when it was due and which client documents were missing.",
+      goal: "One controlled place to see every client obligation, who owns it, what is waiting on the client and what is due next.",
+      solution:
+        "We built a custom Zoho Creator application as the firm's central operations platform. Clients are mapped to the services they have bought, and those services generate recurring tasks with an owner, a reviewer and three separate dates. Managers follow the work through a dashboard and calendar, and clients through their own portal. The platform manages the work itself: it does not replace a client's accounting system, give tax advice or file with government portals.",
+
+      stages: [
+        {
+          title: "Client onboarding",
+          summary:
+            "A new client's details are collected once and approved before a client record is created.",
+          capabilities: [
+            {
+              title: "Onboarding form",
+              description:
+                "Company, tax registration and contact details, the services required and KYC documents are captured in one form.",
+            },
+            {
+              title: "Approval",
+              description: "The firm approves the request to create the client record.",
+            },
+          ],
+          images: [
+            {
+              src: `${operationsImages}/client-onboarding-screen.png`,
+              alt: "Client onboarding form with company, tax registration, contact, required services and KYC document fields, submitted for approval",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of a new client request waiting for approval. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Service catalogue",
+          summary:
+            "Everything the firm sells is defined once, then mapped to each client.",
+          capabilities: [
+            {
+              title: "Five service buckets",
+              description:
+                "Standard packages are grouped into five service buckets, each with its own code.",
+            },
+            {
+              title: "Rules for each package",
+              description:
+                "A package records its frequency and default owner, and whether it needs client information, a review or a filing.",
+            },
+            {
+              title: "Client services",
+              description: "Each client is mapped to the services they have bought.",
+            },
+          ],
+          images: [
+            {
+              src: `${operationsImages}/service-catalogue-screen.png`,
+              alt: "Service catalogue table of standard packages with code, service bucket, frequency, default owner, and flags for statutory, information, review and filing",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the service catalogue, with the rules set for each package. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Recurring tasks and review",
+          summary:
+            "Each service creates its own work, and every task has someone responsible for it.",
+          flow: [
+            "Pending information",
+            "In progress",
+            "Under review",
+            "Filed",
+            "Completed",
+          ],
+          capabilities: [
+            {
+              title: "Recurring work",
+              description: "Services generate monthly, quarterly and annual tasks.",
+            },
+            {
+              title: "Clear ownership",
+              description:
+                "Every task carries an owner, a reviewer, a priority and a status.",
+            },
+            {
+              title: "Review before completion",
+              description:
+                "Work cannot be marked complete until the review step is done.",
+            },
+          ],
+          images: [
+            {
+              src: `${operationsImages}/task-record-screen.png`,
+              alt: "Task record for a monthly GST return, with a seven-step status bar, owner, reviewer, three dates, a blocker note and a list of steps",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of a monthly GST return task, from its status and dates to its steps. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Compliance calendar",
+          summary: "Deadlines for all clients sit in one calendar.",
+          capabilities: [
+            {
+              title: "Three separate dates",
+              description:
+                "Each activity stores when the client must send input, when the firm aims to finish, and the statutory or agreed deadline.",
+            },
+            {
+              title: "Deadlines stay visible",
+              description: "A delay by the client never hides the real deadline.",
+            },
+          ],
+          images: [
+            {
+              src: `${operationsImages}/compliance-calendar-screen.png`,
+              alt: "Monthly compliance calendar marking client cutoffs, internal targets and statutory deadlines, beside the three dates for one GST return",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the calendar, with client cutoffs, internal targets and statutory deadlines. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Management dashboard",
+          summary: "Managers see the state of the work without asking for updates.",
+          capabilities: [
+            {
+              title: "Work by status",
+              description:
+                "Activities are counted by status, including those waiting for client information or a review.",
+            },
+            {
+              title: "Employee workload",
+              description:
+                "Each person's open work is shown against their weekly capacity.",
+            },
+            {
+              title: "Overdue and blocked work",
+              description:
+                "A separate list shows the activities that need management attention.",
+            },
+          ],
+          images: [
+            {
+              src: `${operationsImages}/compliance-dashboard-screen.png`,
+              alt: "Finance compliance dashboard with activity totals, activities by status, employee workload against weekly capacity, and a list of overdue and waiting work",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the dashboard, with workload and the activities that need attention. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Client portal",
+          summary:
+            "Clients can see their own services and what the firm needs from them.",
+          capabilities: [
+            {
+              title: "Action required",
+              description:
+                "Clients see the documents and approvals the firm is waiting for, and when each is due.",
+            },
+            {
+              title: "Service tracking",
+              description:
+                "The portal shows what is done, what is pending, who has it and what is due next.",
+            },
+          ],
+          images: [
+            {
+              src: `${operationsImages}/client-portal-screen.png`,
+              alt: "Client portal showing actions required from the client, service progress, upcoming deadlines and a monthly summary",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the portal, with open actions, service progress and deadlines. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+      ],
+
+      stack: [
+        {
+          name: "Zoho Creator",
+          purpose:
+            "The operations platform: clients, services, tasks, calendar, dashboard and client portal.",
+        },
+        { name: "Zoho Books", purpose: "The firm's own billing." },
+        { name: "Zoho Desk", purpose: "Client support tickets." },
+        { name: "HRMS", purpose: "Employee attendance and timesheets." },
+      ],
+
+      challenges: [
+        "Turning a wide range of services into one catalogue with consistent rules",
+        "Keeping the statutory deadline visible when a client sends information late",
+        "Making sure work is reviewed before it is marked complete",
+        "Showing clients their progress in the same system the team works in",
+      ],
+
+      results: [
+        "Every client obligation can be seen in one place, with its owner and next due date",
+        "Work waiting on a client is separated from work waiting on the firm",
+        "Overdue and blocked work is listed for management",
+        "Clients can see what is done, what is pending and what they need to send",
+      ],
+    },
+  },
+  {
+    slug: "leadpilot-ai-lead-generation",
+    title: "LeadPilot AI: Lead Generation for Freelance Teams",
+    category: "AI / Lead generation",
+    description:
+      "We built LeadPilot AI, a platform that collects new Upwork jobs, filters out poor matches, scores the rest with AI and emails the best leads to the team.",
+    technologies: ["Next.js", "React", "TypeScript", "PostgreSQL", "OpenAI"],
+    image: `${leadImages}/all-jobs-screen.png`,
+    imageAlt:
+      "All Jobs page listing job posts with budget, outcome, AI score, alert status and date found, below filters for profile, outcome and alerts",
+    imageWidth: 3200,
+    imageHeight: 1800,
+    imageCaption:
+      "Redesign concept of the jobs list, with each job's AI score and alert status.",
+    // The cover shows figures, so social cards use a screen without them.
+    socialImage: {
+      src: `${leadImages}/templates-screen.png`,
+      alt: "Templates page for an Upwork proposal, with minimum and maximum words, the structure and tone to follow, and space for an example",
+      width: 3200,
+      height: 1800,
+    },
+    year: "2026",
+    role: "Product design and full-stack development",
+    updatedAt: "2026-12-30",
+    caseStudy: {
+      context:
+        "Freelance teams and agencies find much of their work by reading job posts, checking budgets, researching clients and writing proposals.",
+      problem:
+        "That routine work takes hours, and much of it goes into projects that were never the right fit.",
+      goal: "Take over the routine search, so a team starts with a short list of suitable leads and spends its time on winning them.",
+      solution:
+        "We built LeadPilot AI, a web platform that brings in new Upwork jobs, removes poor matches with strict rules, scores the rest with AI and emails the best opportunities to the team. It also drafts proposals from past projects and finds company leads outside freelance platforms. People still make the final decision.",
+
+      stages: [
+        {
+          title: "Search profiles and job collection",
+          summary:
+            "The team describes its ideal job once, and new postings arrive on their own.",
+          capabilities: [
+            {
+              title: "Search profiles",
+              description:
+                "A profile sets the skills, keywords, minimum budget, preferred countries and client requirements to look for.",
+            },
+            {
+              title: "Automatic collection",
+              description:
+                "A scheduled AI agent collects new postings through Upwork's official connector, as often as every hour.",
+            },
+          ],
+        },
+        {
+          title: "Filtering and AI scoring",
+          summary:
+            "Poor matches are removed by rules first, then AI ranks the jobs that remain.",
+          flow: ["Collect", "Filter by rules", "Score with AI", "Email the best"],
+          capabilities: [
+            {
+              title: "Strict rules first",
+              description:
+                "Each job is checked for budget, payment verification, client hire rate and level of competition.",
+            },
+            {
+              title: "Lower AI costs",
+              description:
+                "Unsuitable jobs are removed before they reach the AI, so it only scores jobs that could fit.",
+            },
+            {
+              title: "Scores with reasons",
+              description:
+                "Every remaining job is scored and ranked, with the reasons behind each decision.",
+            },
+          ],
+          images: [
+            {
+              src: `${leadImages}/all-jobs-screen.png`,
+              alt: "All Jobs page listing job posts with budget, outcome, AI score, alert status and date found, below filters for profile, outcome and alerts",
+              width: 3200,
+              height: 1800,
+              caption:
+                "Redesign concept of the All Jobs page, filtered to the jobs that qualified, with each one's AI score.",
+            },
+          ],
+        },
+        {
+          title: "Alerts and dashboard",
+          summary:
+            "The best leads go to the team, and everything else stays easy to find.",
+          capabilities: [
+            {
+              title: "Email alerts",
+              description:
+                "Top matches are sent to the team by email, with safeguards against duplicate alerts.",
+            },
+            {
+              title: "One place for every search",
+              description: "The dashboard keeps jobs, leads and past searches together.",
+            },
+            {
+              title: "Cost tracking",
+              description:
+                "Every AI request is recorded with its usage and estimated cost.",
+            },
+          ],
+          images: [
+            {
+              src: `${leadImages}/dashboard-screen.png`,
+              alt: "Dashboard with counts of runs, jobs discovered, qualified leads and alerts, a daily bar chart for the last 30 days, and recent qualified leads with their scores",
+              width: 3200,
+              height: 1800,
+              caption:
+                "Redesign concept of the dashboard, with 30 days of qualified leads and alerts, and the estimated AI spend.",
+            },
+          ],
+        },
+        {
+          title: "Proposal Studio",
+          summary: "A good lead comes with a head start on the proposal.",
+          capabilities: [
+            {
+              title: "Drafts from past work",
+              description:
+                "LeadPilot finds the most relevant past projects and uses them to draft Upwork proposals, cold emails and direct messages.",
+            },
+            {
+              title: "Your own template",
+              description: "Drafts follow the structure, tone and length the team sets.",
+            },
+            {
+              title: "Refine by chat",
+              description: "Each draft can be improved through a simple chat.",
+            },
+          ],
+          images: [
+            {
+              src: `${leadImages}/templates-screen.png`,
+              alt: "Templates page for an Upwork proposal, with minimum and maximum words, the structure and tone to follow, and space for an example",
+              width: 3200,
+              height: 1800,
+              caption:
+                "Redesign concept of the template for an Upwork proposal, which sets its length, structure and tone.",
+            },
+          ],
+        },
+        {
+          title: "Company leads",
+          summary: "Teams can look for clients beyond freelance platforms.",
+          capabilities: [
+            {
+              title: "Companies and contacts",
+              description:
+                "Using Apollo.io, LeadPilot finds companies and contacts that match chosen keywords and filters.",
+            },
+            {
+              title: "Spending limits and export",
+              description:
+                "Credit limits control spending, and results can be exported to Excel.",
+            },
+          ],
+        },
+        {
+          title: "Reliability and access",
+          summary: "The team can see what the system did, and who can do what.",
+          capabilities: [
+            {
+              title: "Tracked runs",
+              description:
+                "Each search runs through seven tracked stages with live progress and automatic retries. If a step fails, the team is shown what happened.",
+            },
+            {
+              title: "Roles and audit log",
+              description:
+                "Role-based permissions control what each person can see and do, and an audit log records important activity.",
+            },
+          ],
+          images: [
+            {
+              src: `${leadImages}/integrations-screen.png`,
+              alt: "Integrations page showing the database, job source, AI scoring and email services as connected, each with its last check and a test button",
+              width: 3200,
+              height: 1800,
+              caption:
+                "Redesign concept of the Integrations page, where each connected service can be tested.",
+            },
+          ],
+        },
+      ],
+
+      stack: [
+        {
+          name: "Next.js, React and TypeScript",
+          purpose: "The web platform the team uses.",
+        },
+        {
+          name: "PostgreSQL on Neon",
+          purpose: "Jobs, leads, search history, drafts and usage records.",
+        },
+        { name: "OpenAI", purpose: "Job scoring and proposal writing." },
+        { name: "Apollo.io", purpose: "Company and contact search." },
+        { name: "Docker and Render", purpose: "Cloud hosting." },
+      ],
+
+      challenges: [
+        "Removing unsuitable jobs before they use up AI requests",
+        "Making every AI score explainable, so the team knows why a lead was recommended",
+        "Recovering from failed steps without sending the same alert twice",
+        "Drafting proposals from real past projects, in the team's own format",
+      ],
+
+      results: [
+        "A slow, manual job search is now a clear and repeatable process",
+        "Teams start with a short list of qualified leads and the reasoning behind each one",
+        "Each lead comes with a head start on the proposal",
+        "The usage and estimated cost of every AI request can be seen",
+      ],
+    },
+  },
+  {
+    slug: "clientpulse-automated-client-updates",
+    title: "ClientPulse: Automated Client Updates from Zoho Projects",
+    category: "Automation / Zoho",
+    description:
+      "We built ClientPulse, a platform that turns Zoho Projects data into branded weekly client updates with an Excel tracker, sent in a click or on a schedule.",
+    technologies: ["React", "Node.js", "MongoDB", "Zoho Projects", "Microsoft Teams"],
+    image: `${pulseImages}/portfolio.png`,
+    imageAlt:
+      "Portfolio page listing client projects with status, progress, open and closed tasks, project lead, size and an auto-send switch",
+    imageWidth: 3200,
+    imageHeight: 1800,
+    imageCaption: `Illustration of the project portfolio, with progress and auto-send settings. ${SAMPLE_DATA}`,
+    // The cover shows figures, so social cards use a screen without totals.
+    socialImage: {
+      src: `${pulseImages}/schedules.png`,
+      alt: "Schedules page with days and times for large, medium and small projects, default rules by project status, and the next sends",
+      width: 3200,
+      height: 1800,
+    },
+    year: "2026",
+    role: "Dashboard, API, scheduler, integrations and email design",
+    updatedAt: "2026-12-30",
+    caseStudy: {
+      context:
+        "Project management offices run many client projects at once. Teams record progress every day, but clients rarely see inside the project tool.",
+      problem:
+        "Someone has to collect task lists, work out percentages, format a spreadsheet and write an email for every client, every week. That is slow and easy to postpone, reports vary between managers, and items waiting on the client are easily buried.",
+      goal: "One dependable process that uses the data the team already maintains, presents it in language a client understands, and delivers it on time without extra work.",
+      solution:
+        "We built a platform that reads live data from Zoho Projects, writes a branded progress report for each client and attaches a detailed Excel tracker. Project managers preview, edit and schedule updates from one dashboard. The scheduler runs as a separate service that shares the dashboard's business logic, so a scheduled report follows the same rules as a manual one.",
+
+      stages: [
+        {
+          title: "Project data and portfolio",
+          summary:
+            "The team keeps working in Zoho Projects, and the platform reads its progress from there.",
+          capabilities: [
+            {
+              title: "Data from Zoho Projects",
+              description:
+                "Current projects, tasks and milestones are read from Zoho Projects.",
+            },
+            {
+              title: "Progress by milestone",
+              description:
+                "Tasks are sorted into completed, in progress and pending, and progress is calculated for each milestone.",
+            },
+            {
+              title: "Portfolio view",
+              description:
+                "Every project is listed with its status, progress, open and closed tasks, lead and size.",
+            },
+          ],
+          images: [
+            {
+              src: `${pulseImages}/portfolio.png`,
+              alt: "Portfolio page listing client projects with status, progress, open and closed tasks, project lead, size and an auto-send switch",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the portfolio, with each project's progress and auto-send switch. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "The client update",
+          summary: "Each client gets a clear, branded email about their own project.",
+          flow: ["Collect", "Understand", "Create", "Deliver", "Record"],
+          capabilities: [
+            {
+              title: "Plain-language summary",
+              description:
+                "The email covers overall completion, work under way and what is still to come.",
+            },
+            {
+              title: "Clear requests",
+              description:
+                "Items waiting for the client's input are called out, so the next action is easy to see.",
+            },
+            {
+              title: "Preview and edit",
+              description:
+                "Project managers see the email as the client will, then send it as it is or adjust the wording.",
+            },
+          ],
+          images: [
+            {
+              src: `${pulseImages}/email-preview.png`,
+              alt: "Email preview with send options on the left and the client's weekly project update on the right, showing progress by milestone",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of a weekly update, previewed before it is sent. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Excel tracker",
+          summary:
+            "A full task list goes out with the update for clients who want the detail.",
+          capabilities: [
+            {
+              title: "Every task listed",
+              description:
+                "The workbook shows each task with its milestone, status, completion and, where available, due date.",
+            },
+            {
+              title: "Ready to filter",
+              description: "It is generated for each update and attached to the email.",
+            },
+          ],
+          images: [
+            {
+              src: `${pulseImages}/task-tracker.png`,
+              alt: "Task tracker spreadsheet listing tasks by milestone with status, completion percentage and due date",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the task tracker attached to a client's update. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Schedules and channels",
+          summary: "Updates go out in a click or on a schedule.",
+          capabilities: [
+            {
+              title: "Schedules by project size",
+              description:
+                "Large, medium and small projects can each have their own days and time.",
+            },
+            {
+              title: "Automatic selection",
+              description:
+                "Project status decides who gets an update by default, and a switch on each project overrides it.",
+            },
+            {
+              title: "Email and Microsoft Teams",
+              description:
+                "Clients are updated by email, and the same update can be posted to the project's Teams channel.",
+            },
+          ],
+          images: [
+            {
+              src: `${pulseImages}/schedules.png`,
+              alt: "Schedules page with days and times for large, medium and small projects, default rules by project status, and the next sends",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the schedules, with the rules for who gets an update. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Send history",
+          summary:
+            "There is a record of what was sent, where, when and whether it succeeded.",
+          capabilities: [
+            {
+              title: "Manual and scheduled sends",
+              description:
+                "Sends across email and Teams are kept in one record that can be filtered.",
+            },
+          ],
+          images: [
+            {
+              src: `${pulseImages}/send-history.png`,
+              alt: "Send history table of email and Teams updates with date, project, channel, trigger, recipient and result",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the send history, including failed and skipped updates. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+        {
+          title: "Sending safeguards",
+          summary:
+            "An email cannot be recalled, so the platform is careful about what it sends.",
+          capabilities: [
+            {
+              title: "Test mode by default",
+              description:
+                "Every message goes to an internal test address until an administrator confirms the switch to live.",
+            },
+            {
+              title: "Duplicate protection",
+              description:
+                "Each scheduled update is tracked by project, time slot and channel to prevent repeat sends.",
+            },
+            {
+              title: "No stale reports",
+              description:
+                "After a short interruption the scheduler catches up, and skips any slot more than six hours old.",
+            },
+            {
+              title: "Controlled access",
+              description:
+                "Users sign in with either an administrator or a view-only role.",
+            },
+          ],
+          images: [
+            {
+              src: `${pulseImages}/settings.png`,
+              alt: "Settings page with sending safeguards such as test mode and duplicate protection, connected services and user roles",
+              width: 3200,
+              height: 1800,
+              caption: `Illustration of the safeguards, connections and user roles. ${SAMPLE_DATA}`,
+            },
+          ],
+        },
+      ],
+
+      stack: [
+        { name: "React and Vite", purpose: "The dashboard for project managers." },
+        {
+          name: "Node.js and Express",
+          purpose: "The API, and a background worker that runs the schedules.",
+        },
+        { name: "MongoDB", purpose: "The platform's data store." },
+        {
+          name: "Zoho Projects API",
+          purpose: "The source of projects, tasks and milestones.",
+        },
+        {
+          name: "Microsoft Graph",
+          purpose: "Posting updates to Microsoft Teams channels.",
+        },
+        { name: "SMTP, Gmail or Resend", purpose: "Email delivery." },
+      ],
+
+      challenges: [
+        "Turning task lists into an update a client can read in under a minute",
+        "Making sure a scheduled update is never sent twice, or sent late with old figures",
+        "Keeping real clients safe from test messages",
+        "Staying within Zoho's request limits while reading many projects",
+      ],
+
+      results: [
+        "Client updates come from live project data instead of being written by hand",
+        "Every client gets the same clear format, with a full task tracker attached",
+        "Items waiting on the client are called out in the update",
+        "Managers have a record of every manual and scheduled send",
+        "96 automated tests cover wording, calculations, scheduling, delivery and duplicate protection",
       ],
     },
   },
@@ -938,24 +2339,24 @@ export const projects: Project[] = [
     description:
       "We helped an Indian PMS firm stop relying on an outsourced fund accounting provider by building its own portfolio accounting system on Zoho.",
     technologies: ["Zoho Catalyst", "Zoho CRM", "Zoho Books", "Zoho Analytics"],
-    image: `${pmsImages}/aum-overview.png`,
+    image: `${pmsImages}/dashboard.png`,
     imageAlt:
       "Portfolio dashboard showing total assets, strategies, accounts, month-to-date inflow and outflow, and assets under management by strategy",
-    imageWidth: 956,
-    imageHeight: 549,
+    imageWidth: 3520,
+    imageHeight: 1620,
     imageCaption: `Assets under management by strategy, with month-to-date inflow and outflow. ${SAMPLE_DATA}`,
     // The cover shows figures, and a share card cannot carry the sample-data
     // caption, so social cards use a screen with no figures on it.
     socialImage: {
-      src: `${pmsImages}/custodian-reconciliation.png`,
-      alt: "Custody matching screen listing resident and NRE/NRO custodian files, with a panel mapping a file's column headings to the five required fields",
-      width: 1880,
-      height: 809,
+      src: `${pmsImages}/transaction-upload.png`,
+      alt: "Transaction upload screen with a panel mapping a deal allocation file's column headings to the five required fields, all marked as mapped",
+      width: 3760,
+      height: 1618,
     },
     year: "2025",
     client: "Portfolio Management Services firm, India",
     role: "Full-stack development",
-    updatedAt: "2026-09-15",
+    updatedAt: "2026-12-30",
     caseStudy: {
       context:
         "The firm outsourced its fund accounting. Every day it sent its trade files to an outside provider, and could only log in to view the results.",
@@ -989,10 +2390,10 @@ export const projects: Project[] = [
           ],
           images: [
             {
-              src: `${pmsImages}/isin-update.png`,
+              src: `${pmsImages}/update-isin.png`,
               alt: "Update ISIN screen with fields to replace a security's old ISIN with a new one, and to apply a new security code and name",
-              width: 1760,
-              height: 810,
+              width: 3520,
+              height: 1620,
               caption:
                 "Updating a security's ISIN, code and name in the security records.",
             },
@@ -1036,12 +2437,12 @@ export const projects: Project[] = [
           ],
           images: [
             {
-              src: `${pmsImages}/custodian-reconciliation.png`,
-              alt: "Custody matching screen listing resident and NRE/NRO custodian files, with a panel mapping a file's column headings to the five required fields",
-              width: 1880,
-              height: 809,
+              src: `${pmsImages}/transaction-upload.png`,
+              alt: "Transaction upload screen with a panel mapping a deal allocation file's column headings to the five required fields, all marked as mapped",
+              width: 3760,
+              height: 1618,
               caption:
-                "Custodian files for resident and NRE/NRO accounts, with each file's columns mapped to the fields the system stores.",
+                "Uploading a deal allocation file, with its column headings mapped to the fields the system stores.",
             },
           ],
         },
@@ -1126,25 +2527,11 @@ export const projects: Project[] = [
           ],
           images: [
             {
-              src: `${pmsImages}/aum-overview.png`,
+              src: `${pmsImages}/dashboard.png`,
               alt: "Dashboard with total assets, number of strategies and accounts, month-to-date inflow and outflow, and a table of assets under management by strategy",
-              width: 956,
-              height: 549,
+              width: 3520,
+              height: 1620,
               caption: `Assets under management by strategy, with month-to-date inflow and outflow. ${SAMPLE_DATA}`,
-            },
-            {
-              src: `${pmsImages}/client-accounts.png`,
-              alt: "Account list filtered by strategy, beside one client's summary of current value, net capital, gain or loss and asset allocation",
-              width: 977,
-              height: 474,
-              caption: `Client accounts by strategy, with a portfolio summary for the selected account. ${SAMPLE_DATA}`,
-            },
-            {
-              src: `${pmsImages}/aum-trends.png`,
-              alt: "Line chart of assets under management rising over the last 12 months",
-              width: 972,
-              height: 315,
-              caption: `Assets under management over the last 12 months. ${SAMPLE_DATA}`,
             },
           ],
         },
@@ -1173,15 +2560,6 @@ export const projects: Project[] = [
               description:
                 "Client questions and report requests handled through Zoho Desk, linked to each client's CRM record.",
               status: "next-phase",
-            },
-          ],
-          images: [
-            {
-              src: `${pmsImages}/portfolio-appraisal-report.png`,
-              alt: "Portfolio appraisal report for a client account showing opening value, net capital added, closing value and a holdings summary, marked as e-signed",
-              width: 734,
-              height: 594,
-              caption: `A client portfolio appraisal report, digitally signed. ${SAMPLE_DATA}`,
             },
           ],
         },

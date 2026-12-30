@@ -40,13 +40,13 @@ export default function WorkPage() {
 
         {lead ? (
           <>
-            <ProjectFeature project={lead} priority />
+            <ProjectFeature project={lead} priority sharp />
 
             {rest.length > 0 ? (
               <ul className="mt-28 grid gap-x-10 gap-y-24 md:grid-cols-2">
                 {rest.map((project) => (
                   <li key={project.slug} data-reveal>
-                    <ProjectCard project={project} />
+                    <ProjectCard project={project} sharp />
                   </li>
                 ))}
               </ul>
