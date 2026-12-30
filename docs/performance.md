@@ -10,6 +10,8 @@
 - Two self-hosted variable fonts through `next/font`, with `display: swap`.
 - `next/image` with explicit `sizes` and AVIF/WebP output; only the first
   above-the-fold image uses `priority`.
+- Covers on `/work` load at quality 90 and a larger size (`sharp` prop), with a
+  skeleton until each one arrives, so small text in screenshots stays crisp.
 - CSS-only motion that respects `prefers-reduced-motion`; springy motion uses a
   `linear()` easing (`--ease-spring`) instead of an animation library. Scroll
   position (the navbar, the case-study stage rail) is read with

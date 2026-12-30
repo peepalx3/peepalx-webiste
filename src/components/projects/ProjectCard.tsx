@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { SkeletonImage } from "@/components/projects/SkeletonImage";
 import { Frame } from "@/components/ui/Frame";
 import type { Project } from "@/types";
 
@@ -11,6 +12,11 @@ interface ProjectCardProps {
    * load eagerly instead of lazily. Everything else stays lazy.
    */
   priority?: boolean;
+  /**
+   * Load a larger, less compressed cover, with a skeleton while it arrives.
+   * For the Work page, where small text in the screenshots should stay crisp.
+   */
+  sharp?: boolean;
 }
 
 /**
@@ -19,17 +25,29 @@ interface ProjectCardProps {
  * clickable through the title link's `after:` overlay, so it stays one real
  * link for keyboard and screen reader users.
  */
-export function ProjectCard({ project, priority = false }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  priority = false,
+  sharp = false,
+}: ProjectCardProps) {
+  const Cover = sharp ? SkeletonImage : Image;
+
   return (
     <article className="group relative flex h-full flex-col">
       <Frame innerClassName="aspect-16/10 bg-surface">
-        <Image
+        <Cover
           src={project.image}
           alt={project.imageAlt}
           fill
           // One column on mobile, two from md up: tells the browser the
-          // rendered width so it never downloads an oversized file.
-          sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
+          // rendered width so it never downloads an oversized file. `sharp`
+          // asks for more than that on purpose.
+          sizes={
+            sharp
+              ? "(min-width: 1200px) 960px, 100vw"
+              : "(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
+          }
+          quality={sharp ? 90 : undefined}
           priority={priority}
           // Screenshots carry their key content at the top, so crop from there.
           className="object-cover object-top transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.02] group-has-[a:focus-visible]:scale-[1.02] motion-reduce:transform-none"

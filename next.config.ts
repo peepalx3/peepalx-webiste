@@ -74,6 +74,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // 75 is the default. 90 keeps small text in the Work page covers crisp.
+    qualities: [75, 90],
     // Project placeholders are SVG. Next refuses to optimise SVG by default
     // because a hostile SVG can carry script. These three settings are the
     // documented safe combination: SVGs are served with their own restrictive
