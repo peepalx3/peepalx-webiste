@@ -19,7 +19,7 @@ export const team: TeamMember[] = [
     name: "Amit Thakur",
     role: "Co-Founder, Developer",
     bio: "Co-founder on the engineering side of the company, working across client projects from architecture and implementation through to delivery.",
-    image: "/team/placeholder.svg",
+    image: "/team/amit-thakur.jpg",
     links: {
       linkedin: "",
       github: "",
